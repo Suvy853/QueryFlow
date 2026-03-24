@@ -1,0 +1,29 @@
+# Backend Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+
+# Database (Python 3.14 compatible)
+psycopg[binary]==3.2.13
+sqlalchemy==2.0.25
+
+# LLM & AI
+langchain==0.1.9
+anthropic==0.21.0
+
+# Data Processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Visualization (no pillow dependency)
+plotly==5.18.0
+
+# Data Generation
+faker==22.0.0
+
+# Utilities
+python-dotenv==1.0.0
+requests==2.31.0
+
+# Code Quality
+flake8==6.1.0
+black==24.1.1
