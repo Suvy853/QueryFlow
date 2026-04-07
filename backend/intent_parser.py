@@ -2,7 +2,7 @@ import anthropic
 import json
 import os
 
-client = anthropic.Anthropic(api_key=os.getenv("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"))
+client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
 
 INTENT_PARSER_PROMPT = """You are an intent parser for a financial database chatbot.
 
