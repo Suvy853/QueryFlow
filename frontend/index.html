@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QueryFlow - AI Analytics Chatbot</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>QueryFlow</h1>
+                <p class="subtitle">AI-Powered SQL Analytics Chatbot</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="query-section">
+                <div class="query-input-wrapper">
+                    <input type="text" id="questionInput" class="query-input" placeholder="Ask a question about your data (e.g., 'Show me top 10 customers by lifetime value')" onkeypress="handleKeyPress(event)">
+                    <button id="submitBtn" class="submit-btn" onclick="executeQuery()"><span>Submit Query</span></button>
+                </div>
+                <div id="loadingSpinner" class="loading-spinner hidden">
+                    <div class="spinner"></div>
+                    <p>Processing your query...</p>
+                </div>
+            </section>
+
+            <section id="resultsSection" class="results-section hidden">
+                <div class="result-card">
+                    <h3 class="card-title">Your Question</h3>
+                    <p id="originalQuestion" class="result-text"></p>
+                </div>
+
+                <div class="result-card">
+                    <h3 class="card-title">Parsed Intent</h3>
+                    <pre id="intentResult" class="result-code"></pre>
+                </div>
+
+                <div class="result-card">
+                    <h3 class="card-title">Generated SQL</h3>
+                    <pre id="sqlResult" class="result-code"></pre>
+                </div>
+
+                <div class="result-card">
+                    <h3 class="card-title">Results (<span id="rowCount">0</span> rows)</h3>
+                    <div class="table-wrapper">
+                        <table id="resultsTable" class="results-table">
+                            <thead>
+                                <tr id="tableHeader"></tr>
+                            </thead>
+                            <tbody id="tableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="errorSection" class="error-section hidden">
+                <div class="error-card">
+                    <h3 class="card-title error-title">Error</h3>
+                    <p id="errorMessage" class="error-text"></p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>QueryFlow | Powered by FastAPI + Claude AI</p>
+        </footer>
+    </div>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>

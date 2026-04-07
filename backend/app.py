@@ -1,6 +1,8 @@
 import sys
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 from dotenv import load_dotenv
 import os
@@ -10,12 +12,12 @@ import psycopg
 load_dotenv(override=True)
 
 # Verify API key exists
-api_key = os.getenv("ANTHROPIC_API_KEY")
+api_key = os.getenv("ANTHROPIC_API_KEY")  # type: ignore
 if not api_key:
     raise RuntimeError("ANTHROPIC_API_KEY not found in .env or environment variables")
 
 # Verify DATABASE_URL exists
-database_url = os.getenv("DATABASE_URL")
+database_url = os.getenv("DATABASE_URL")  # type: ignore
 if not database_url:
     raise RuntimeError("DATABASE_URL not found in .env or environment variables")
 
@@ -33,6 +35,14 @@ app = FastAPI(
     version="0.1.0"
 )
 
+# Mount static files
+# Mount static files
+static_dir = Path(__file__).parent.parent / "static"
+if static_dir.exists():
+    app.mount("/static", StaticFiles(directory=str(static_dir)), name="static")
+else:
+    print(f"Static directory not found at: {static_dir}")
+
 # =======================
 # Request/Response Models
 # =======================
@@ -47,12 +57,25 @@ class QueryResponse(BaseModel):
     row_count: int
 
 # =======================
+# Serve Frontend
+# =======================
+@app.get("/", response_class=HTMLResponse)
+async def serve_dashboard():
+    try:
+        frontend_dir = Path(__file__).parent.parent / "frontend"
+        html_file = frontend_dir / "index.html"
+        with open(html_file) as f:
+            return f.read()
+    except FileNotFoundError:
+        return "<h1>Dashboard not found</h1>"
+
+# =======================
 # Health Check
 # =======================
 @app.get("/health")
 async def health_check():
     try:
-        conn = psycopg.connect(database_url)
+        conn = psycopg.connect(database_url)  # type: ignore
         cursor = conn.cursor()
         cursor.execute("SELECT 1")
         cursor.close()
@@ -84,7 +107,7 @@ async def execute_query(request: QueryRequest):
             raise Exception("Failed to generate SQL query")
         
         # Step 3 & 4 - Execute SQL
-        results, row_count, error = execute_sql(sql_query, database_url) # type: ignore
+        results, row_count, error = execute_sql(sql_query, database_url)  # type: ignore
         
         if error:
             raise Exception(error)
