@@ -9,7 +9,7 @@
 
 QueryFlow is a **production-grade AI-powered SQL analytics chatbot** that translates natural language questions into SQL queries. Built with enterprise-scale data (250K+ customers, 2.6M+ transactions), it demonstrates end-to-end NLP→SQL pipeline architecture with real-world complexity.
 
-**[ Live Demo](queryflow.up.railway.app)**
+** Live Demo - queryflow.up.railway.app **
 
 ---
 
